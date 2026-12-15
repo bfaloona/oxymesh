@@ -1,5 +1,6 @@
 # MeshCore regions (taken from loranet): radio preset and flood scope.
-# Offered in the Settings screen (docs/spec/ui.md); scope: docs/spec/air.md §1.3. Scope key = SHA256("#" ‖ scope)[..16].
+# Offered in the Settings screen (docs/spec/ui.md), and chosen at build time with
+# OXYMESH_REGION={id} (docs/spec/air.md §6); scope: docs/spec/air.md §1.3. Scope key = SHA256("#" ‖ scope)[..16].
 #
 # Sources (checked on 2026-11-05):
 # - https://www.meshcore.fr: 869.618 MHz, BW 62.5 kHz, SF8, CR 8, default region "fr";

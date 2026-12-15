@@ -440,6 +440,15 @@ fn flood_scopes_come_from_the_scope_key() {
     r.press(&[Click(A); 7]); // Flood scope
     r.press(&[Long(A)]);
     let screen = r.draw();
-    assert!(screen.contains("fr"), "{screen}");
-    assert!(!screen.contains("us"), "{screen}");
+    let options: Vec<_> = screen
+        .lines()
+        .skip(1) // the title
+        .map(|l| l.trim_matches(|c| matches!(c, '|' | ' ' | '▸' | '●')))
+        .filter(|l| !l.is_empty())
+        .collect();
+    assert_eq!(
+        options,
+        ["None (everywhere)", "fr", "A▸next hold▸open   B◂back"],
+        "{screen}"
+    );
 }

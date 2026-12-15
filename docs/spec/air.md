@@ -250,6 +250,8 @@ How oxymesh does it (`mc_node::node::Routing`, `mc_node::region`; `crates/mc-sim
 | SNR | packet SNR × 4, as i8 | `src/Dispatcher.cpp:206` |
 | Noise floor | average of 64 instantaneous RSSI readings while idle, keeping those < floor + 14, floor ≥ −120; recalibrated every 2 s | `RadioLibWrappers.cpp:90-110`, `src/Dispatcher.cpp:15-17, 67-71` |
 
+Region at build time. The C++ takes a fresh install's radio from build flags (`-D LORA_FREQ` and the others, `platformio.ini:29-31`; a repeater copies them into its prefs, `examples/simple_repeater/MyMesh.cpp:899`). Ours: a firmware built with `OXYMESH_REGION={id}` starts a node with no stored settings (a fresh install, or a node whose settings were never changed) on that region's frequency, bandwidth, SF and CR from `config/regions.toml` (`mc_core::regions`), every board and role. Settings already stored, or imported from the C++ (ADR-0006), replace it; an import whose C++ node saved no settings falls back on the region (with no `/prefs.json`, the C++ writes none until a setting changes: `examples/companion_radio/DataStore.cpp:192-205`, `src/helpers/CommonCLI.cpp:30-47`). Such a build saves the settings at the first start whose storage walk finds none (a walk cut short by a read error writes nothing), so a later build without a region keeps the radio. An id that is not in the file, or a preset outside the bounds of `SET_RADIO_PARAMS` (`companion.md`), fails the build. Unset, the build default above applies and nothing is saved at first start, as before.
+
 ## 7. Compatibility with older versions
 
 - Header version ≠ 0: reject.
