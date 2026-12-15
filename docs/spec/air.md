@@ -240,6 +240,7 @@ How oxymesh does it (`mc_node::node::Routing`, `mc_node::region`; `crates/mc-sim
 |---|---|---|
 | Build default frequency / BW / SF / CR | 869.618 MHz / 62.5 kHz / SF8 / CR 4/5 | `platformio.ini:29-31`, `src/helpers/radiolib/CustomSX1262.h:27-31` |
 | France region (app preset, meshcore.fr) | 869.618 / 62.5 / SF8 / **CR 4/8** | `config/regions.toml` |
+| USA region (app preset "USA", api.meshcore.nz) | 910.525 / 62.5 / SF7 / CR 4/5 | `config/regions.toml` |
 | Sync word | RadioLib "private" (0x12, SX126x registers 0x0740-0x0741 = 0x14, 0x24) | `CustomSX1262.h:56` |
 | Preamble | 32 symbols if SF ≤ 8, otherwise 16 | `RadioLibWrappers.h:56`, `CustomSX1262Wrapper.h:20` |
 | CRC | enabled | `CustomSX1262.h:69` |

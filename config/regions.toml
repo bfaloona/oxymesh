@@ -6,6 +6,11 @@
 # - "EU/UK (Narrow)" preset from https://api.meshcore.nz/api/v1/config;
 # - MeshCore companion-v1.18.0: src/helpers/RegionMap.cpp, src/helpers/TransportKeyStore.cpp.
 # 869.4–869.65 MHz: sub-band g3, 500 mW ERP, 10 % (config/eu868.toml).
+#
+# Sources for [us] (checked on 2026-12-14):
+# - "USA" preset from https://api.meshcore.nz/api/v1/config: 910.525 MHz, BW 62.5 kHz, SF7, CR 5.
+# No `scope`: no source names a US flood scope. No US regulatory profile: outside
+# config/eu868.toml only MeshCore's airtime budget applies (README, "Radio use").
 
 [fr]
 name = "France"
@@ -14,3 +19,10 @@ bw_hz = 62500
 sf = 8
 cr = 8
 scope = "fr"
+
+[us]
+name = "USA"
+freq_khz = 910525
+bw_hz = 62500
+sf = 7
+cr = 5

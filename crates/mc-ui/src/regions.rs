@@ -15,6 +15,8 @@ pub struct Region {
     pub bw_hz: u32,
     pub sf: u8,
     pub cr: u8,
+    /// The flood scope the region names (`scope`), empty if none.
+    pub scope: String,
 }
 
 pub fn presets() -> Vec<Region> {
@@ -37,6 +39,7 @@ fn parse(src: &str) -> Vec<Region> {
                 bw_hz: 0,
                 sf: 0,
                 cr: 0,
+                scope: String::new(),
             });
             continue;
         }
@@ -50,6 +53,7 @@ fn parse(src: &str) -> Vec<Region> {
             "bw_hz" => r.bw_hz = v.parse().unwrap_or(0),
             "sf" => r.sf = v.parse().unwrap_or(0),
             "cr" => r.cr = v.parse().unwrap_or(0),
+            "scope" => r.scope = String::from(v),
             _ => {}
         }
     }
@@ -112,6 +116,18 @@ mod tests {
             (fr.name.as_str(), fr.freq_khz, fr.bw_hz, fr.sf, fr.cr),
             ("France", 869_618, 62_500, 8, 8)
         );
+    }
+
+    #[test]
+    fn usa_preset_is_read_from_the_config_without_a_scope() {
+        let p = presets();
+        let us = p.iter().find(|r| r.id == "us").unwrap();
+        assert_eq!(
+            (us.name.as_str(), us.freq_khz, us.bw_hz, us.sf, us.cr),
+            ("USA", 910_525, 62_500, 7, 5)
+        );
+        assert_eq!(us.scope, "");
+        assert_eq!(p.iter().find(|r| r.id == "fr").unwrap().scope, "fr");
     }
 
     #[test]
